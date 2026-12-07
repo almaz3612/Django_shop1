@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Магазин{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'catalog/css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'product_list' %}">Каталог</a>
+         {% if user.is_authenticated %}
+        <span>Вы вошли как {{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+            <a href="{% url 'profile' %}">Мой аккаунт</a>
+        <button type="submit">Выйти</button>
+{% if user.is_staff %}
+    <a href="{% url 'admin:index' %}">Админка</a>
+{% endif %}
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+
+        <details>
+    <summary>
+        Корзина: {{ cart_quantity_total }} шт.
+        — {{ cart_price_total }} ₽
+    </summary>
+
+    <ul>
+        {% for item in cart_widget_items %}
+            <li>
+                <a href="{% url 'product_detail' slug=item.product.slug %}">
+                    {{ item.product.name }}
+                </a>
+                — {{ item.quantity }} шт.
+            </li>
+        <form method="post"
+      action="{% url 'cart_remove' product_id=item.product.pk %}">
+    {% csrf_token %}
+
+    <input type="hidden" name="source" value="catalog">
+
+    <button type="submit">Удалить</button>
+        </form>
+
+        {% empty %}
+            <li>Корзина пуста.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'cart_detail' %}">Открыть корзину</a>
+</details>
+
+    </nav>
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Мой аккаунт{% endblock %}
+
+{% block content %}
+    <h1>Мой аккаунт</h1>
+
+    <p>Имя пользователя: {{ user.username }}</p>
+    <p>Имя: {{user.first_name}}</p>
+    <p>Фамилия: {{user.last_name}}</p>
+    <p>Email: {{ user.email|default:"Не указан" }}</p>
+    <p>Дата регистрации: {{ user.date_joined|date:"d.m.Y" }}</p>
+
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+<p>
+    <a href="{% url 'password_change' %}">Изменить пароль</a>
+</p>
+        <button type="submit">Сохранить изменения</button>
+    </form>
+
+{% endblock %}
