@@ -1,0 +1,110 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$nrdOSrVLugzo0JtFhYN0T2$R3+G5Kugm2avf7bGawXC5oTzW7ZU1735/eNYPTUsBWI=",
+    "last_login": "2026-11-25T11:23:14.893Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "almaz3612new@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-12T08:18:02.264Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$J8imXOgHWcARpd2Cehq7b6$zDv1NQPGNrLQTG5rzsRMEqM9aWw48++S+XINas61GX0=",
+    "last_login": "2026-11-19T05:56:51.564Z",
+    "is_superuser": false,
+    "username": "User1",
+    "first_name": "Alina",
+    "last_name": "Malenkova",
+    "email": "alinamalenkova@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-16T16:27:19.294Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Компьютерные клавиатуры",
+    "slug": "Keyboards"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Мониторы",
+    "slug": "Screens"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 3,
+  "fields": {
+    "name": "Духи",
+    "slug": "duhi"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 1,
+  "fields": {
+    "name": "Logitech K380",
+    "slug": "logitech-k380",
+    "description": "",
+    "price": "4500.00",
+    "stock": 10,
+    "is_active": true,
+    "created_at": "2026-11-12T08:11:37.427Z",
+    "updated_at": "2026-11-12T13:02:34.412Z",
+    "category": 1,
+    "image": ""
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 2,
+  "fields": {
+    "name": "ARDOR GAMING INFINITY PRO AQ27H1 черный",
+    "slug": "ardor-gaming-infinity-pro-aq27h1-chernyj",
+    "description": "Монитор ARDOR GAMING INFINITY PRO AQ27H1 получил 27-дюймовый экран с IPS-матрицей, которая обеспечивает широкие углы обзора для комфортного просмотра изображения с любого положения и естественную цветопередачу картинки. Частота обновления достигает 200 Гц, что вместе с временем отклика 1 мс исключает артефакты, шлейфы и разрывы при просмотре динамичных сцен. Разрешение 2560x1440 пикселей гарантирует детализированный видеоряд. Для плавности и отзывчивости игрового процесса предусмотрена поддержка",
+    "price": "16700.00",
+    "stock": 6,
+    "is_active": true,
+    "created_at": "2026-11-12T08:30:38.651Z",
+    "updated_at": "2026-11-12T13:27:49.156Z",
+    "category": 2,
+    "image": "products/42fe3327b83686d0ca5da867c72f500b28119a9fada48456188ed7716ed2e811.jpg.webp"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 3,
+  "fields": {
+    "name": "Духи Хорошие",
+    "slug": "duhi-horoshie",
+    "description": "Очень хорошие дуъи",
+    "price": "100000.00",
+    "stock": 8,
+    "is_active": true,
+    "created_at": "2026-11-19T05:58:41.614Z",
+    "updated_at": "2026-11-19T05:58:41.614Z",
+    "category": 3,
+    "image": "products/OIP-2057904828.jpg"
+  }
+}
+]
