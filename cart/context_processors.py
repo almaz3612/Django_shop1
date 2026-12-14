@@ -13,8 +13,10 @@ def cart_summary(request):
     quantity_total = 0
     price_total = Decimal('0.00')
     items = []
+    quantities = {}
     for product in products:
         quantity = cart[str(product.pk)]
+        quantities[product.pk] = quantity
 
         quantity_total += quantity
         price_total += product.price * quantity
@@ -27,4 +29,5 @@ def cart_summary(request):
         'cart_quantity_total': quantity_total,
         'cart_price_total': price_total,
         'cart_widget_items': items,
+        'cart_quantities': quantities,
     }

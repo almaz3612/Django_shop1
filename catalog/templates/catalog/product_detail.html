@@ -14,10 +14,7 @@
     class = "product-detail-image">
 {%endif%}
 <p>Описание: {{product.description}}</p>
-<form method="post" action="{% url 'cart_add' product_id=product.pk %}">
-{% csrf_token %}
-    <button type="submit">Добавить в корзину</button>
-</form>
+<div class="product-cart" data-product-cart data-stock="{{ product.stock }}" data-quantity="{{ product.cart_quantity }}" data-product-name="{{ product.name }}" data-product-url="{% url 'product_detail' slug=product.slug %}" data-product-id="{{ product.pk }}"><form data-cart-form method="post" action="{% url 'cart_add' product_id=product.pk %}" {% if product.cart_quantity %}hidden{% endif %}>{% csrf_token %}<button type="submit" {% if product.stock <= 0 %}disabled{% endif %}>Добавить в корзину</button></form><form data-cart-form class="quantity-control" method="post" action="{% url 'cart_update' product_id=product.pk %}" {% if not product.cart_quantity %}hidden{% endif %}>{% csrf_token %}<input type="hidden" name="quantity" value="{{ product.cart_quantity|default:1 }}"><button type="submit" name="action" value="decrease" aria-label="Уменьшить количество" {% if product.cart_quantity <= 1 %}disabled{% endif %}>−</button><output data-quantity>{{ product.cart_quantity }}</output><button type="submit" name="action" value="increase" aria-label="Увеличить количество" {% if product.cart_quantity >= product.stock %}disabled{% endif %}>+</button></form></div>
 
 
 

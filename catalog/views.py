@@ -4,6 +4,9 @@ from catalog.models import Product, Category
 
 def product_list(request):
     products = Product.objects.filter(is_active=True).select_related("category")
+    cart = request.session.get("cart", {})
+    for product in products:
+        product.cart_quantity = int(cart.get(str(product.pk), 0))
     categories = Category.objects.filter(product__is_active=True).distinct().order_by("name")
     query = request.GET.get("q", "").strip()
     category = request.GET.get("category", "").strip()
@@ -25,4 +28,5 @@ def product_list(request):
 
 def product_detail(request, slug):
     product = get_object_or_404(Product, slug=slug, is_active=True)
+    product.cart_quantity = int(request.session.get("cart", {}).get(str(product.pk), 0))
     return render(request, "catalog/product_detail.html", {"product": product})

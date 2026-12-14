@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{% static 'catalog/css/style.css' %}">
 </head>
 <body>
-    <nav>
+    <nav class="site-nav">
         <a href="{% url 'product_list' %}">Каталог</a>
          {% if user.is_authenticated %}
         <span>Вы вошли как {{ user.username }}</span>
@@ -24,38 +24,21 @@
         <a href="{% url 'register' %}">Регистрация</a>
     {% endif %}
 
-        <details>
-    <summary>
-        Корзина: {{ cart_quantity_total }} шт.
-        — {{ cart_price_total }} ₽
-    </summary>
-
-    <ul>
-        {% for item in cart_widget_items %}
-            <li>
-                <a href="{% url 'product_detail' slug=item.product.slug %}">
-                    {{ item.product.name }}
-                </a>
-                — {{ item.quantity }} шт.
-            </li>
-        <form method="post"
-      action="{% url 'cart_remove' product_id=item.product.pk %}">
-    {% csrf_token %}
-
-    <input type="hidden" name="source" value="catalog">
-
-    <button type="submit">Удалить</button>
-        </form>
-
-        {% empty %}
-            <li>Корзина пуста.</li>
-        {% endfor %}
-    </ul>
-
-    <a href="{% url 'cart_detail' %}">Открыть корзину</a>
-</details>
-
     </nav>
+    <aside class="cart-panel">
+        <div class="cart-panel-summary"><strong>Корзина</strong><span data-cart-total-quantity>{{ cart_quantity_total }} шт.</span><span data-cart-total-price>{{ cart_price_total }} ₽</span></div>
+        <ul class="cart-panel-items" data-cart-items>
+            {% for item in cart_widget_items %}
+            <li data-cart-item="{{ item.product.pk }}">
+                <a href="{% url 'product_detail' slug=item.product.slug %}">{{ item.product.name }}</a>
+                <span><span data-item-quantity>{{ item.quantity }}</span> шт.</span>
+            </li>
+            {% empty %}
+            <li class="cart-panel-empty">Корзина пуста.</li>
+            {% endfor %}
+        </ul>
+        <a href="{% url 'cart_detail' %}">Открыть корзину</a>
+    </aside>
     {% if messages %}
     <ul>
         {% for message in messages %}
@@ -68,5 +51,64 @@
         {% block content %}
         {% endblock %}
     </main>
+    <script>
+    document.addEventListener('submit', async (event) => {
+        const form = event.target.closest('form[data-cart-form]');
+        if (!form) return;
+        event.preventDefault();
+        const card = form.closest('[data-product-cart]');
+        const submitter = event.submitter;
+        const data = new FormData(form);
+        if (submitter?.name) data.set(submitter.name, submitter.value);
+        form.querySelectorAll('button').forEach(button => button.disabled = true);
+        try {
+            const response = await fetch(form.getAttribute('action'), {method: 'POST', body: data, headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'}});
+            const contentType = response.headers.get('content-type') || '';
+            if (!contentType.includes('application/json')) throw new Error(`Сервер вернул HTML вместо JSON (HTTP ${response.status}). Перезапустите сервер и обновите страницу.`);
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Не удалось обновить корзину.');
+            card.dataset.quantity = result.quantity;
+            const addForm = card.querySelector('form[action*="/add/"]');
+            const controls = card.querySelector('.quantity-control');
+            addForm.hidden = result.quantity > 0;
+            controls.hidden = result.quantity < 1;
+            controls.querySelector('input[name="quantity"]').value = result.quantity || 1;
+            controls.querySelector('[data-quantity]').textContent = result.quantity;
+            controls.querySelector('[value="decrease"]').disabled = result.quantity <= 1;
+            controls.querySelector('[value="increase"]').disabled = result.quantity >= result.stock;
+            document.querySelector('[data-cart-total-quantity]').textContent = `${result.total_quantity} шт.`;
+            document.querySelector('[data-cart-total-price]').textContent = `${result.total_price} ₽`;
+            const items = document.querySelector('[data-cart-items]');
+            const empty = items.querySelector('.cart-panel-empty');
+            if (empty) empty.remove();
+            let item = items.querySelector(`[data-cart-item="${card.dataset.productId}"]`);
+            if (result.quantity > 0) {
+                if (!item) {
+                    item = document.createElement('li');
+                    item.dataset.cartItem = card.dataset.productId;
+                    const link = document.createElement('a');
+                    link.href = card.dataset.productUrl;
+                    link.textContent = card.dataset.productName;
+                    const qty = document.createElement('span');
+                    qty.innerHTML = '<span data-item-quantity></span> шт.';
+                    item.append(link, qty);
+                    items.append(item);
+                }
+                item.querySelector('[data-item-quantity]').textContent = result.quantity;
+            } else if (item) {
+                item.remove();
+                if (!items.querySelector('[data-cart-item]')) {
+                    const emptyItem = document.createElement('li');
+                    emptyItem.className = 'cart-panel-empty';
+                    emptyItem.textContent = 'Корзина пуста.';
+                    items.append(emptyItem);
+                }
+            }
+        } catch (error) {
+            alert(error.message);
+            form.querySelectorAll('button').forEach(button => button.disabled = false);
+        }
+    });
+    </script>
 </body>
 </html>

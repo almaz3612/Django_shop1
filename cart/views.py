@@ -2,7 +2,22 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.views.decorators.http import require_POST
 from .forms import *
 from django.contrib import messages
+from django.http import JsonResponse
 from catalog.models import Product
+
+
+def cart_json(request, product=None):
+    cart = request.session.get('cart', {})
+    products = Product.objects.filter(pk__in=cart.keys(), is_active=True)
+    total_quantity = sum(cart.get(str(p.pk), 0) for p in products)
+    total_price = sum((p.price * cart.get(str(p.pk), 0) for p in products), start=0)
+    return JsonResponse({
+        'quantity': cart.get(str(product.pk), 0) if product else 0,
+        'total_quantity': total_quantity,
+        'total_price': str(total_price),
+        'stock': product.stock if product else 0,
+        'removed': bool(product and not cart.get(str(product.pk), 0)),
+    })
 # Create your views here.
 
 @require_POST
@@ -14,10 +29,16 @@ def cart_add(request, product_id):
     cart = request.session.get('cart', {})
     product_key = str(product.pk)
 
-    cart[product_key] = cart.get(product_key, 0) + 1
+    quantity = cart.get(product_key, 0)
+    if quantity >= product.stock:
+        messages.error(request, f'На складе доступно: {product.stock} шт.')
+    else:
+        cart[product_key] = quantity + 1
     ## словарный метод .get позволяет установить значение по умолчанию, при отсутствии такового, вторым аргументом.
     ## То есть если cart[product_key] не 0, то второй аргумент просто не используется и будет работать как cart[product_key] = cart.get(product_key) + 1
     request.session['cart'] = cart
+    if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        return cart_json(request, product)
     source = request.POST.get('source')
 
     if source == 'catalog':
@@ -57,6 +78,7 @@ def cart_detail(request):
 
 @require_POST
 def cart_remove(request, product_id):
+    product = get_object_or_404(Product, pk=product_id, is_active=True)
     cart = request.session.get('cart', {})
     product_key = str(product_id)
 
@@ -64,6 +86,8 @@ def cart_remove(request, product_id):
         del cart[product_key]
 
     request.session['cart'] = cart
+    if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        return cart_json(request, product)
     source = request.POST.get('source')
 
     if source == 'catalog':
@@ -78,6 +102,8 @@ def cart_update(request, product_id):
     product_key = str(product_id)
 
     if product_key not in cart:
+        if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+            return cart_json(request, product)
         return redirect('cart_detail')
 
     form = CartQuantityForm(request.POST)
@@ -101,7 +127,14 @@ def cart_update(request, product_id):
         else:
             cart[product_key] = quantity
             request.session['cart'] = cart
+            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                return cart_json(request, product)
     else:
         messages.error(request, 'Введите целое количество не меньше 1.')
 
+    if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        return JsonResponse({'error': 'Количество недоступно для заказа.'}, status=400)
+
+    if request.POST.get('source') == 'catalog':
+        return redirect('product_list')
     return redirect('cart_detail')
