@@ -1,110 +1,574 @@
-[
-{
-  "model": "auth.user",
-  "pk": 1,
-  "fields": {
-    "password": "pbkdf2_sha256$1000000$nrdOSrVLugzo0JtFhYN0T2$R3+G5Kugm2avf7bGawXC5oTzW7ZU1735/eNYPTUsBWI=",
-    "last_login": "2026-11-25T11:23:14.893Z",
-    "is_superuser": true,
-    "username": "admin",
-    "first_name": "",
-    "last_name": "",
-    "email": "almaz3612new@gmail.com",
-    "is_staff": true,
-    "is_active": true,
-    "date_joined": "2026-11-12T08:18:02.264Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "auth.user",
-  "pk": 2,
-  "fields": {
-    "password": "pbkdf2_sha256$1000000$J8imXOgHWcARpd2Cehq7b6$zDv1NQPGNrLQTG5rzsRMEqM9aWw48++S+XINas61GX0=",
-    "last_login": "2026-11-19T05:56:51.564Z",
-    "is_superuser": false,
-    "username": "User1",
-    "first_name": "Alina",
-    "last_name": "Malenkova",
-    "email": "alinamalenkova@gmail.com",
-    "is_staff": false,
-    "is_active": true,
-    "date_joined": "2026-11-16T16:27:19.294Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "catalog.category",
-  "pk": 1,
-  "fields": {
-    "name": "Компьютерные клавиатуры",
-    "slug": "Keyboards"
-  }
-},
-{
-  "model": "catalog.category",
-  "pk": 2,
-  "fields": {
-    "name": "Мониторы",
-    "slug": "Screens"
-  }
-},
-{
-  "model": "catalog.category",
-  "pk": 3,
-  "fields": {
-    "name": "Духи",
-    "slug": "duhi"
-  }
-},
-{
-  "model": "catalog.product",
-  "pk": 1,
-  "fields": {
-    "name": "Logitech K380",
-    "slug": "logitech-k380",
-    "description": "",
-    "price": "4500.00",
-    "stock": 10,
-    "is_active": true,
-    "created_at": "2026-11-12T08:11:37.427Z",
-    "updated_at": "2026-11-12T13:02:34.412Z",
-    "category": 1,
-    "image": ""
-  }
-},
-{
-  "model": "catalog.product",
-  "pk": 2,
-  "fields": {
-    "name": "ARDOR GAMING INFINITY PRO AQ27H1 черный",
-    "slug": "ardor-gaming-infinity-pro-aq27h1-chernyj",
-    "description": "Монитор ARDOR GAMING INFINITY PRO AQ27H1 получил 27-дюймовый экран с IPS-матрицей, которая обеспечивает широкие углы обзора для комфортного просмотра изображения с любого положения и естественную цветопередачу картинки. Частота обновления достигает 200 Гц, что вместе с временем отклика 1 мс исключает артефакты, шлейфы и разрывы при просмотре динамичных сцен. Разрешение 2560x1440 пикселей гарантирует детализированный видеоряд. Для плавности и отзывчивости игрового процесса предусмотрена поддержка",
-    "price": "16700.00",
-    "stock": 6,
-    "is_active": true,
-    "created_at": "2026-11-12T08:30:38.651Z",
-    "updated_at": "2026-11-12T13:27:49.156Z",
-    "category": 2,
-    "image": "products/42fe3327b83686d0ca5da867c72f500b28119a9fada48456188ed7716ed2e811.jpg.webp"
-  }
-},
-{
-  "model": "catalog.product",
-  "pk": 3,
-  "fields": {
-    "name": "Духи Хорошие",
-    "slug": "duhi-horoshie",
-    "description": "Очень хорошие дуъи",
-    "price": "100000.00",
-    "stock": 8,
-    "is_active": true,
-    "created_at": "2026-11-19T05:58:41.614Z",
-    "updated_at": "2026-11-19T05:58:41.614Z",
-    "category": 3,
-    "image": "products/OIP-2057904828.jpg"
-  }
-}
-]
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$nrdOSrVLugzo0JtFhYN0T2$R3+G5Kugm2avf7bGawXC5oTzW7ZU1735/eNYPTUsBWI=",
+    "last_login": "2026-11-25T11:23:14.893Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "almaz3612new@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-12T08:18:02.264Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$J8imXOgHWcARpd2Cehq7b6$zDv1NQPGNrLQTG5rzsRMEqM9aWw48++S+XINas61GX0=",
+    "last_login": "2026-11-19T05:56:51.564Z",
+    "is_superuser": false,
+    "username": "User1",
+    "first_name": "Alina",
+    "last_name": "Malenkova",
+    "email": "alinamalenkova@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-16T16:27:19.294Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Компьютерные клавиатуры",
+    "slug": "Keyboards"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Мониторы",
+    "slug": "Screens"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 4,
+  "fields": {
+    "name": "Смартфоны",
+    "slug": "smartphones"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 5,
+  "fields": {
+    "name": "Ноутбуки",
+    "slug": "laptops"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 6,
+  "fields": {
+    "name": "Наушники",
+    "slug": "headphones"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 7,
+  "fields": {
+    "name": "Комплектующие",
+    "slug": "pc-components"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 8,
+  "fields": {
+    "name": "Аксессуары",
+    "slug": "accessories"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 1,
+  "fields": {
+    "name": "Logitech K380",
+    "slug": "logitech-k380",
+    "description": "Компактная беспроводная клавиатура с раскладкой 75% экономит место на рабочем столе и подходит для дома, офиса и поездок. Подключается по Bluetooth к компьютеру, планшету или смартфону; округлые низкопрофильные клавиши рассчитаны на комфортный набор текста. Удобный вариант для работы с несколькими устройствами.",
+    "price": "4500.00",
+    "stock": 10,
+    "is_active": true,
+    "created_at": "2026-11-12T08:11:37.427Z",
+    "updated_at": "2026-12-14T08:26:10.992Z",
+    "category": 1,
+    "image": "products/dns-logitech-k380.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 2,
+  "fields": {
+    "name": "ARDOR GAMING INFINITY PRO AQ27H1 черный",
+    "slug": "ardor-gaming-infinity-pro-aq27h1-chernyj",
+    "description": "Монитор ARDOR GAMING INFINITY PRO AQ27H1 получил 27-дюймовый экран с IPS-матрицей, которая обеспечивает широкие углы обзора для комфортного просмотра изображения с любого положения и естественную цветопередачу картинки. Частота обновления достигает 200 Гц, что вместе с временем отклика 1 мс исключает артефакты, шлейфы и разрывы при просмотре динамичных сцен. Разрешение 2560x1440 пикселей гарантирует детализированный видеоряд. Для плавности и отзывчивости игрового процесса предусмотрена поддержка",
+    "price": "16700.00",
+    "stock": 6,
+    "is_active": true,
+    "created_at": "2026-11-12T08:30:38.651Z",
+    "updated_at": "2026-11-12T13:27:49.156Z",
+    "category": 2,
+    "image": "products/42fe3327b83686d0ca5da867c72f500b28119a9fada48456188ed7716ed2e811.jpg.webp"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 4,
+  "fields": {
+    "name": "Xiaomi Redmi Note 14 8/128GB Black",
+    "slug": "xiaomi-redmi-note-14-8128-black",
+    "description": "Смартфон оснащён 6,67-дюймовым AMOLED-дисплеем 2400×1080 с частотой 120 Гц и процессором MediaTek Helio G99 Ultra. Конфигурация 8/128 ГБ подходит для повседневных приложений, фото и видео. Основная камера 108 Мп дополнена датчиками 2+2 Мп, аккумулятор ёмкостью 5500 мА·ч поддерживает длительную работу без подзарядки.",
+    "price": "21999.00",
+    "stock": 8,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.673Z",
+    "updated_at": "2026-12-14T08:26:11.159Z",
+    "category": 4,
+    "image": "products/dns-xiaomi-redmi-note-14-8128-black.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 5,
+  "fields": {
+    "name": "Xiaomi Redmi Note 14 8/128GB Green",
+    "slug": "xiaomi-redmi-note-14-8128-green",
+    "description": "Версия Redmi Note 14 в зелёном корпусе: 6,67-дюймовый AMOLED-экран Full HD+ с частотой 120 Гц, процессор Helio G99 Ultra и память 8/128 ГБ. Камера 108+2+2 Мп подходит для повседневной съёмки, батарея 5500 мА·ч рассчитана на активный день. Смартфон работает с сетями 4G и двумя SIM-картами.",
+    "price": "21999.00",
+    "stock": 6,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.687Z",
+    "updated_at": "2026-12-14T08:26:11.434Z",
+    "category": 4,
+    "image": "products/dns-xiaomi-redmi-note-14-8128-green.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 6,
+  "fields": {
+    "name": "Xiaomi Redmi Note 13 8/256GB",
+    "slug": "xiaomi-redmi-note-13-8256",
+    "description": "Redmi Note 13 сочетает AMOLED-экран 6,67 дюйма с разрешением 2400×1080 и частотой 120 Гц, процессор Snapdragon 685 и память 8/256 ГБ. Основной модуль камеры 108 Мп дополнен сверхширокоугольным 8 Мп и макрокамерой 2 Мп. Аккумулятор 5000 мА·ч и поддержка 4G подходят для ежедневного использования и мультимедиа.",
+    "price": "24999.00",
+    "stock": 5,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.702Z",
+    "updated_at": "2026-12-14T08:26:11.581Z",
+    "category": 4,
+    "image": "products/dns-xiaomi-redmi-note-13-8256.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 7,
+  "fields": {
+    "name": "Samsung Galaxy A25 5G 6/128GB Blue",
+    "slug": "samsung-galaxy-a25-5g-8256",
+    "description": "Samsung Galaxy A25 5G получил 6,5-дюймовый Super AMOLED-дисплей 2340×1080 с частотой 120 Гц и процессор Exynos 1280. Память модели — 6 ГБ ОЗУ и 128 ГБ накопителя. Тройная основная камера 50+8+2 Мп, поддержка 5G и аккумулятор 5000 мА·ч делают смартфон универсальным для общения, видео и повседневных приложений.",
+    "price": "28999.00",
+    "stock": 4,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.715Z",
+    "updated_at": "2026-12-14T08:26:11.761Z",
+    "category": 4,
+    "image": "products/dns-samsung-galaxy-a25-5g-8256.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 8,
+  "fields": {
+    "name": "Realme C67 8/256GB",
+    "slug": "realme-c67-8256",
+    "description": "Realme C67 оснащён 6,72-дюймовым IPS-экраном Full HD+ с частотой 90 Гц и процессором Snapdragon 685. Конфигурация 8/256 ГБ даёт место для приложений и файлов. Основная камера 108 Мп дополнена датчиком глубины, аккумулятор имеет ёмкость 5000 мА·ч. Модель поддерживает 4G и две SIM-карты.",
+    "price": "17999.00",
+    "stock": 7,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.728Z",
+    "updated_at": "2026-12-14T08:26:11.939Z",
+    "category": 4,
+    "image": "products/dns-realme-c67-8256.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 9,
+  "fields": {
+    "name": "Lenovo IdeaPad Slim 3 15AMN8 Ryzen 5 16/512GB",
+    "slug": "lenovo-ideapad-slim-3-15amn8",
+    "description": "Ноутбук с экраном IPS 15,6 дюйма Full HD, процессором AMD Ryzen 5 7520U, 16 ГБ оперативной памяти и SSD 512 ГБ. Такая конфигурация подходит для учёбы, офисной работы, браузера и видеосвязи. Ёмкость аккумулятора 47 Вт·ч, вес около 1,62 кг. Поставляется без предустановленной операционной системы.",
+    "price": "55799.00",
+    "stock": 3,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.741Z",
+    "updated_at": "2026-12-14T08:26:12.101Z",
+    "category": 5,
+    "image": "products/dns-lenovo-ideapad-slim-3-15amn8.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 10,
+  "fields": {
+    "name": "Lenovo IdeaPad Slim 3 15IRH10 Core i5 8/512GB",
+    "slug": "lenovo-ideapad-slim-3-15irh10-i5",
+    "description": "Lenovo IdeaPad Slim 3 15IRH10 оснащён 15,3-дюймовым IPS-экраном 1920×1200, процессором Intel Core i5-13420H, 8 ГБ оперативной памяти и SSD 512 ГБ. Матовый формат экрана удобен для документов и веб-сервисов. Батарея 50 Вт·ч и масса около 1,59 кг делают модель подходящей для переноски; ОС не предустановлена.",
+    "price": "69999.00",
+    "stock": 2,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.754Z",
+    "updated_at": "2026-12-14T08:26:12.719Z",
+    "category": 5,
+    "image": "products/dns-lenovo-ideapad-slim-3-15irh10-i5.png"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 11,
+  "fields": {
+    "name": "Lenovo IdeaPad 1 15IJL7 8/256GB",
+    "slug": "lenovo-ideapad-1-15ijl7",
+    "description": "Доступный ноутбук для учёбы и повседневных задач: экран 15,6 дюйма Full HD, двухъядерный Intel Celeron N4500, 8 ГБ ОЗУ и SSD 256 ГБ. Интегрированная графика подходит для офисных приложений, веба и видео. Аккумулятор 42 Вт·ч, вес около 1,55 кг. Поставляется без операционной системы.",
+    "price": "45999.00",
+    "stock": 2,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.768Z",
+    "updated_at": "2026-12-14T08:26:13.059Z",
+    "category": 5,
+    "image": "products/dns-lenovo-ideapad-1-15ijl7.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 12,
+  "fields": {
+    "name": "Lenovo IdeaPad 5 2-in-1 14IRH9 16/1TB",
+    "slug": "lenovo-ideapad-5-2in1-14irh9",
+    "description": "Трансформер 2-в-1 с сенсорным 14-дюймовым IPS-экраном 1920×1200: устройство можно использовать как ноутбук или планшет. Внутри — Intel Core i5-13420H, 16 ГБ ОЗУ и SSD 1 ТБ. Батарея 57 Вт·ч, вес около 1,6 кг. Подходит для мобильной работы, учёбы и видеосвязи; операционная система не включена.",
+    "price": "99999.00",
+    "stock": 1,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.781Z",
+    "updated_at": "2026-12-14T08:26:13.195Z",
+    "category": 5,
+    "image": "products/dns-lenovo-ideapad-5-2in1-14irh9.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 13,
+  "fields": {
+    "name": "JBL Tune 520BT Black",
+    "slug": "jbl-tune-520bt-black",
+    "description": "Лёгкие накладные Bluetooth-наушники с динамиками 33 мм и фирменным звучанием JBL Pure Bass. Версия Bluetooth 5.3 обеспечивает беспроводное подключение; встроенный микрофон подходит для звонков. Заявленное время работы достигает 57 часов, а быстрая зарядка даёт до 3 часов прослушивания после 5 минут у розетки. Чаши складываются для хранения.",
+    "price": "3999.00",
+    "stock": 12,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.794Z",
+    "updated_at": "2026-12-14T08:26:13.412Z",
+    "category": 6,
+    "image": "products/dns-jbl-tune-520bt-black.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 14,
+  "fields": {
+    "name": "JBL Tune 720BT Black",
+    "slug": "jbl-tune-720bt-black",
+    "description": "Полноразмерные складные наушники JBL Tune 720BT с Bluetooth 5.3 и поддержкой проводного подключения через кабель 1,2 м. Мягкие охватывающие амбушюры и регулируемое оголовье рассчитаны на длительное прослушивание. Аккумулятор ёмкостью 500 мА·ч обеспечивает до 76 часов работы, встроенный микрофон пригодится для звонков.",
+    "price": "5999.00",
+    "stock": 8,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.808Z",
+    "updated_at": "2026-12-14T08:26:13.683Z",
+    "category": 6,
+    "image": "products/dns-jbl-tune-720bt-black.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 15,
+  "fields": {
+    "name": "Xiaomi Redmi Buds 6 Lite",
+    "slug": "xiaomi-redmi-buds-6-lite",
+    "description": "Компактные TWS-наушники с Bluetooth 5.3 и активным шумоподавлением. Внутриканальная посадка помогает изолироваться от внешнего шума, а встроенный микрофон позволяет отвечать на звонки. До 7 часов воспроизведения от одного заряда; комплектный кейс служит для хранения и подзарядки. Подходят для смартфонов Android и iOS.",
+    "price": "2499.00",
+    "stock": 14,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.822Z",
+    "updated_at": "2026-12-14T08:26:13.790Z",
+    "category": 6,
+    "image": "products/dns-xiaomi-redmi-buds-6-lite.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 16,
+  "fields": {
+    "name": "Huawei FreeBuds SE 2",
+    "slug": "huawei-freebuds-se-2",
+    "description": "Беспроводные вкладыши с Bluetooth 5.3, сенсорным управлением и защитой IP54 от пыли и брызг. Наушники рассчитаны примерно на 9 часов воспроизведения от одного заряда, зарядный кейс увеличивает суммарную автономность. Лёгкая форма подходит для повседневного прослушивания музыки и разговоров.",
+    "price": "3999.00",
+    "stock": 9,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.836Z",
+    "updated_at": "2026-12-14T08:26:13.907Z",
+    "category": 6,
+    "image": "products/dns-huawei-freebuds-se-2.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 17,
+  "fields": {
+    "name": "Samsung 990 EVO Plus 1TB NVMe SSD",
+    "slug": "samsung-990-evo-plus-1tb",
+    "description": "M.2 NVMe SSD объёмом 1 ТБ с интерфейсом PCIe 4.0 x4 и форм-фактором 2280. Заявленные скорости достигают 7150 МБ/с при чтении и 6300 МБ/с при записи; ресурс записи — 600 ТБ. Подходит для настольного ПК и ноутбука с совместимым разъёмом M.2. Утилита Samsung Magician помогает проверять состояние накопителя.",
+    "price": "10999.00",
+    "stock": 6,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.849Z",
+    "updated_at": "2026-12-14T08:26:14.039Z",
+    "category": 7,
+    "image": "products/dns-samsung-990-evo-plus-1tb.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 18,
+  "fields": {
+    "name": "Kingston NV2 1TB NVMe SSD",
+    "slug": "kingston-nv2-1tb",
+    "description": "Твердотельный накопитель Kingston NV2 объёмом 1 ТБ устанавливается в разъём M.2 2280 и использует интерфейс PCIe 4.0 x4 NVMe. Скорость чтения до 3500 МБ/с и записи до 2100 МБ/с ускоряет запуск системы, приложений и копирование файлов. Максимальный ресурс записи — 320 ТБ; проверьте поддержку NVMe материнской платой.",
+    "price": "6999.00",
+    "stock": 10,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.863Z",
+    "updated_at": "2026-12-14T08:26:14.224Z",
+    "category": 7,
+    "image": "products/dns-kingston-nv2-1tb.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 19,
+  "fields": {
+    "name": "Kingston FURY Beast DDR5 16GB",
+    "slug": "kingston-fury-beast-ddr5-16gb",
+    "description": "Один модуль оперативной памяти Kingston FURY Beast Black DDR5 объёмом 16 ГБ работает на частоте 5600 МТ/с с таймингами CL40-40-40. Радиатор отводит тепло, модуль рассчитан на настольные системы с поддержкой DDR5. Перед покупкой проверьте совместимость с материнской платой и процессором.",
+    "price": "4999.00",
+    "stock": 8,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.876Z",
+    "updated_at": "2026-12-14T08:26:14.336Z",
+    "category": 7,
+    "image": "products/dns-kingston-fury-beast-ddr5-16gb.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 20,
+  "fields": {
+    "name": "MSI GeForce RTX 4060 Ventus 2X White 8G OC",
+    "slug": "msi-geforce-rtx-4060-ventus-2x",
+    "description": "Видеокарта MSI GeForce RTX 4060 Ventus 2X White OC VTS с 8 ГБ памяти GDDR6 и интерфейсом PCIe 4.0. Графический процессор работает на частотах до 2505 МГц, подключение мониторов доступно через три DisplayPort и HDMI. Двухвентиляторная система охлаждения рассчитана на компактную сборку; для питания и корпуса проверьте требования производителя.",
+    "price": "38999.00",
+    "stock": 2,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.889Z",
+    "updated_at": "2026-12-14T08:26:14.488Z",
+    "category": 7,
+    "image": "products/dns-msi-geforce-rtx-4060-ventus-2x.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 21,
+  "fields": {
+    "name": "AMD Ryzen 5 5600 Box",
+    "slug": "amd-ryzen-5-5600-box",
+    "description": "Шестиядерный процессор AMD Ryzen 5 5600 для платформы AM4 обрабатывает до 12 потоков, базовая частота составляет 3,5 ГГц, максимальная — до 4,4 ГГц. Теплопакет 65 Вт, кэш L3 — 32 МБ. Версия BOX комплектуется кулером. Для установки нужна совместимая материнская плата с подходящей версией BIOS.",
+    "price": "9999.00",
+    "stock": 5,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.903Z",
+    "updated_at": "2026-12-14T08:26:14.622Z",
+    "category": 7,
+    "image": "products/dns-amd-ryzen-5-5600-box.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 22,
+  "fields": {
+    "name": "Logitech M185 Wireless Mouse",
+    "slug": "logitech-m185-wireless-mouse",
+    "description": "Компактная беспроводная мышь Logitech M185 подключается к компьютеру через USB-приёмник и радиоканал. Оптический сенсор с разрешением 1000 dpi подходит для офисной работы и навигации. Симметричная форма удобна для переноски вместе с ноутбуком, три кнопки обеспечивают базовое управление без установки дополнительного ПО.",
+    "price": "1199.00",
+    "stock": 15,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.917Z",
+    "updated_at": "2026-12-14T08:26:14.783Z",
+    "category": 8,
+    "image": "products/dns-logitech-m185-wireless-mouse.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 23,
+  "fields": {
+    "name": "Logitech C920s HD Pro Webcam",
+    "slug": "logitech-c920s-webcam",
+    "description": "Веб-камера Logitech C920s HD Pro снимает видео в разрешении Full HD 1920×1080 и оснащена микрофоном. Подходит для видеоконференций, онлайн-уроков и стримов. Крепление устанавливается на монитор или штатив, а защитная шторка помогает закрыть объектив между звонками. Подключение выполняется по USB.",
+    "price": "7999.00",
+    "stock": 4,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.930Z",
+    "updated_at": "2026-12-14T08:26:14.900Z",
+    "category": 8,
+    "image": "products/dns-logitech-c920s-webcam.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 24,
+  "fields": {
+    "name": "TP-Link Archer C6 Router",
+    "slug": "tp-link-archer-c6",
+    "description": "Двухдиапазонный Wi-Fi-роутер TP-Link Archer C6 поддерживает стандарты 802.11n/ac и гигабитное проводное подключение. На корпусе расположены один WAN- и четыре LAN-порта. Модель подойдёт для домашней сети с компьютерами, телевизорами и мобильными устройствами; предусмотрены настройка через веб-интерфейс и гостевая сеть.",
+    "price": "3999.00",
+    "stock": 7,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.944Z",
+    "updated_at": "2026-12-14T08:26:15.088Z",
+    "category": 8,
+    "image": "products/dns-tp-link-archer-c6.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 25,
+  "fields": {
+    "name": "Xiaomi Mi Power Bank 3 10000mAh",
+    "slug": "xiaomi-mi-power-bank-3-10000",
+    "description": "Внешний аккумулятор Xiaomi Mi Power Bank 3 ёмкостью 10 000 мА·ч поддерживает зарядку мощностью до 18 Вт и оснащён двумя портами USB-A. Подходит для подзарядки смартфонов, наушников и других устройств в поездке. Компактный корпус удобно носить в сумке; фактическое число циклов зарядки зависит от ёмкости аккумулятора подключённого устройства.",
+    "price": "1999.00",
+    "stock": 11,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.957Z",
+    "updated_at": "2026-12-14T08:26:15.216Z",
+    "category": 8,
+    "image": "products/dns-xiaomi-mi-power-bank-3-10000.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 26,
+  "fields": {
+    "name": "Logitech K120 Keyboard",
+    "slug": "logitech-k120-keyboard",
+    "description": "Полноразмерная мембранная клавиатура Logitech K120 подключается через USB и не требует установки драйверов. В раскладке есть отдельный цифровой блок, а кабель длиной около 1,5 м позволяет удобно разместить клавиатуру на столе. Корпус защищён от случайных брызг, клавиши рассчитаны на тихий набор текста для дома и офиса.",
+    "price": "899.00",
+    "stock": 10,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.969Z",
+    "updated_at": "2026-12-14T08:26:15.332Z",
+    "category": 1,
+    "image": "products/dns-logitech-k120-keyboard.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 27,
+  "fields": {
+    "name": "A4Tech Bloody B120N Keyboard",
+    "slug": "a4tech-bloody-b120n-keyboard",
+    "description": "Проводная полноразмерная мембранная игровая клавиатура с многоцветной Rainbow-подсветкой. Подключается через USB, имеет привычный цифровой блок и регулируемые ножки для комфортного наклона. Модель подходит для игр и повседневного набора текста; подсветка помогает ориентироваться по клавишам в затемнённой комнате.",
+    "price": "2499.00",
+    "stock": 6,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.983Z",
+    "updated_at": "2026-12-14T08:26:15.513Z",
+    "category": 1,
+    "image": "products/dns-a4tech-bloody-b120n-keyboard.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 28,
+  "fields": {
+    "name": "Redragon Kumara Mechanical Keyboard",
+    "slug": "redragon-kumara-k552",
+    "description": "Механическая клавиатура Redragon Kumara с форматом TKL (80%) оставляет больше свободного места для мыши. Проводное USB-подключение, 87 клавиш и переключатели Outemu Blue дают отчётливый тактильный отклик. Многоцветная Rainbow-подсветка настраивает внешний вид, а поддержка Hot Swap упрощает замену совместимых переключателей.",
+    "price": "3499.00",
+    "stock": 5,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:25.996Z",
+    "updated_at": "2026-12-14T08:26:15.657Z",
+    "category": 1,
+    "image": "products/dns-redragon-kumara-k552.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 29,
+  "fields": {
+    "name": "Samsung Odyssey G3 24-inch Monitor",
+    "slug": "samsung-odyssey-g3-24",
+    "description": "Игровой 24-дюймовый монитор Samsung Odyssey G3 с разрешением Full HD 1920×1080 и VA-матрицей. Частота обновления до 144 Гц помогает плавнее отображать динамичные игры, а матовое покрытие снижает отражения. Для подключения к компьютеру предусмотрены цифровые видеовходы; перед покупкой проверьте их соответствие видеокарте.",
+    "price": "14999.00",
+    "stock": 3,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:26.009Z",
+    "updated_at": "2026-12-14T08:26:15.958Z",
+    "category": 2,
+    "image": "products/dns-samsung-odyssey-g3-24.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 30,
+  "fields": {
+    "name": "AOC 24G2SP 24-inch Monitor",
+    "slug": "aoc-24g2sp-monitor",
+    "description": "Монитор AOC 24G2SP с диагональю 23,8 дюйма использует IPS-матрицу и разрешение 1920×1080. Частота обновления до 165 Гц и поддержка Adaptive-Sync подходят для динамичных игр, а широкие углы обзора сохраняют цвет при просмотре сбоку. Предусмотрены HDMI, DisplayPort и VGA для подключения разных устройств.",
+    "price": "16999.00",
+    "stock": 3,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:26.023Z",
+    "updated_at": "2026-12-14T08:26:16.152Z",
+    "category": 2,
+    "image": "products/dns-aoc-24g2sp-monitor.jpg"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 31,
+  "fields": {
+    "name": "Xiaomi A27i 27-inch Monitor",
+    "slug": "xiaomi-a27i-monitor",
+    "description": "27-дюймовый монитор Xiaomi A27i с IPS-матрицей, разрешением Full HD 1920×1080 и частотой обновления 100 Гц. Тонкие рамки подходят для многомониторной установки, а широкие углы обзора удобны при работе и просмотре видео. Подключение выполняется через HDMI 2.0 или DisplayPort 1.2.",
+    "price": "12999.00",
+    "stock": 4,
+    "is_active": true,
+    "created_at": "2026-12-14T07:55:26.036Z",
+    "updated_at": "2026-12-14T08:26:16.369Z",
+    "category": 2,
+    "image": "products/dns-xiaomi-a27i-monitor.png"
+  }
+}
+]
